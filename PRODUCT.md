@@ -47,4 +47,4 @@ Name: Dipesh Silwal. Domain silwaldipesh01.com.np. Voice: plain, confident, spec
 4. Honest about stage: early-career software engineer.
 
 ## Accessibility & Inclusion
-WCAG 2.2 AA; respect prefers-reduced-motion and prefers-color-scheme.
+WCAG 2.2 AA; respect prefers-reduced-motion. The chalkboard (green) theme is the default for everyone (user decision 2026-12-25); the whiteboard toggle persists.

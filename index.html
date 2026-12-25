@@ -20,7 +20,7 @@
     (function () {
       var saved = null;
       try { saved = localStorage.getItem('board'); } catch (e) {}
-      var light = saved ? saved === 'white' : window.matchMedia('(prefers-color-scheme: light)').matches;
+      var light = saved === 'white';
       document.documentElement.dataset.board = light ? 'white' : 'chalk';
     })();
   </script>
@@ -28,7 +28,7 @@
 </head>
 <body>
   <svg class="defs-svg" width="0" height="0" aria-hidden="true" focusable="false">
-    <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+    <filter id="chalk" x="-10%" y="-80%" width="130%" height="220%">
       <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="grain"/>
       <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
       <feComponentTransfer in="grain" result="holes"><feFuncA type="discrete" tableValues="1 1 1 1 1 0.55 1 1"/></feComponentTransfer>

@@ -35,4 +35,58 @@
       status.textContent = "Couldn't copy. Select the address above instead.";
     });
   });
+  // Chalk writing tied to scroll position
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    var selector = [
+      '.h2', '.h3', '.lede', '.ticks li', '.stack', '.others li > p', '.about__lede', '.contact__lede',
+      '.link', '.btn', '.contact__actions', '.socials',
+      '.sets > div', '.facts > div', '.job',
+      '.feature__shot', '.contact__box .box'
+    ].map(function (s) { return 'main .section ' + s; }).join(',');
+    var targets = Array.prototype.slice.call(document.querySelectorAll(selector));
+    var near = new Set();
+    var queued = false;
+
+    function update() {
+      queued = false;
+      var vh = window.innerHeight;
+      var items = [];
+      near.forEach(function (el) { items.push([el, el.getBoundingClientRect().top]); });
+      items.forEach(function (it) {
+        var p = (0.98 * vh - it[1]) / (0.28 * vh);
+        p = p < 0 ? 0 : p > 1 ? 1 : p;
+        it[0].style.setProperty('--p', p.toFixed(3));
+        it[0].style.setProperty('--tip', p > 0.02 && p < 0.98 ? '1' : '0');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) near.add(e.target);
+        else {
+          near.delete(e.target);
+          // settle off-screen items: above the screen = written, below = blank
+          var above = e.boundingClientRect.top < 0;
+          e.target.style.setProperty('--p', above ? '1' : '0');
+          e.target.style.setProperty('--tip', '0');
+        }
+      });
+      queue();
+    }, { rootMargin: '25% 0px 25% 0px' });
+
+    // first paint: compute every target once so nothing flashes
+    var vh0 = window.innerHeight;
+    targets.forEach(function (el) {
+      var top = el.getBoundingClientRect().top;
+      var p = Math.max(0, Math.min(1, (0.98 * vh0 - top) / (0.28 * vh0)));
+      el.style.setProperty('--p', p.toFixed(3));
+      el.style.setProperty('--tip', '0');
+      io.observe(el);
+    });
+    root.classList.add('scrub');
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+  }
 })();
