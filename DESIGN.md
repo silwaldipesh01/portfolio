@@ -133,7 +133,7 @@ The site is a proof worked on a slate-green chalkboard. The page states a theore
 
 The board has two surfaces of the same proof. Chalkboard (dark, `data-board="chalk"`) is the default and carries the material texture: a faint fractal-noise dust layer over the whole board, plus an SVG displacement filter (`#chalk`) that roughens chalked lettering and strokes. Whiteboard (light, `data-board="white"`) swaps chalk for marker: near-black ink, blue and green markers, no dust and no grain. Chalkboard is the default on first visit regardless of system setting; a choice made with the toggle is saved in `localStorage` under `board`.
 
-The design rejects the dark bento grid of rounded tiles, template portfolio looks, flashiness and plainness. Motion is chalk being written: the proof writes itself on at load, and everything below it writes on as you scroll.
+The design rejects the dark bento grid of rounded tiles, template portfolio looks, flashiness and plainness. Motion happens once: the proof writes itself on at load.
 
 **Key Characteristics:**
 - Slate-green board with three chalks: white for text, sky blue for labels and numbers, yellow for proof, Q.E.D. and actions.
@@ -238,8 +238,6 @@ Corners are square or barely softened: 4px for buttons, the toggle and image fra
 **Focus:** a global `3px dashed` yellow outline with a 4px offset.
 
 **Motion:** the `.chalk` write-on. Clip-path goes from inset(0 100% 0 0) to inset(0 -10% 0 0) while opacity goes from 0.2 to 1, over 0.9s with `cubic-bezier(.16, 1, .3, 1)`, staggered by `--i` × 110ms + 80ms. Drawn boxes write on over 1s. All of this is inside `prefers-reduced-motion: no-preference`. Smooth scrolling is turned off under reduced motion.
-
-**Scroll writing:** below the hero, `script.js` sets `--p` (0–1) on headings, text rows, buttons, set rows, jobs and the contact box from their screen position, `p = clamp((0.98·vh − top) / (0.28·vh), 0, 1)`, so items write left to right as they enter and are complete by ~70% of the viewport; scrolling back rubs them out. Reveal is `clip-path` to the writing edge plus opacity 0.35→1. Headings carry a chalk stick (`::after`, chalk colour, grain filter) riding the edge while `--tip` is 1; on the whiteboard it becomes a blue marker. Enabled only by the `html.scrub` class, which is never added under reduced motion or without JavaScript.
 
 ## Do's and Don'ts
 

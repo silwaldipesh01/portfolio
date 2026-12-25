@@ -9,7 +9,7 @@ The page is a maths blackboard: a theorem ("Dipesh Silwal builds real software")
 - One page: Theorem/Proof, Experience, Projects, Skills, About, Contact
 - Green chalkboard by default, with a whiteboard (light) toggle that remembers the visitor's choice
 - Self-hosted fonts: Kalam for the chalk, Atkinson Hyperlegible for the text
-- Chalk writing: the proof chalks itself on at load, and the rest of the page writes on as you scroll (a chalk stick rides each heading); scrolling back rubs it out. Off for `prefers-reduced-motion`
+- One load animation (the proof chalks itself on), switched off for `prefers-reduced-motion`
 - Accessible: semantic sections, skip link, visible focus, WCAG AA contrast in both themes
 - SEO and social preview: meta description, Open Graph image (`assets/og-image.png`), canonical URL
 - The old `resume.html`, `skills.html`, `projects.html` and `contact.html` URLs redirect to the matching section

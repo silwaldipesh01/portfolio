@@ -297,36 +297,3 @@ img { max-width: 100%; height: auto; display: block; }
   .sets div, .facts div, .job { grid-template-columns: 1fr; gap: 0; }
   .section { padding-block: var(--s6); }
 }
-
-/* Chalk writing tied to scroll (enabled by script.js) */
-.scrub main .section :where(.h2, .h3, .lede, .ticks li, .stack, .others li > p, .about__lede, .contact__lede, .link, .btn, .contact__actions, .socials, .sets > div, .facts > div, .job, .feature__shot) {
-  clip-path: inset(-0.3em calc((1 - var(--p, 1)) * 100%) -0.35em -0.2em);
-  opacity: calc(.35 + .65 * var(--p, 1));
-}
-.scrub main .section .contact__box .box { clip-path: inset(-4px calc((1 - var(--p, 1)) * 100%) -4px -4px); }
-
-.scrub main .section :is(.h2, .h3) { width: fit-content; max-width: 100%; position: relative; }
-/* headings reveal exactly to the writing edge; the strip above the heading stays open to the right so the chalk stick can rise out of it */
-.scrub main .section :is(.h2, .h3) {
-  --edge: calc(var(--p, 1) * 100%);
-  clip-path: polygon(-0.3em -1.4em, calc(var(--edge) + 1.4em) -1.4em, calc(var(--edge) + 1.4em) 0.15em, var(--edge) 0.15em, var(--edge) calc(100% + 0.5em), -0.3em calc(100% + 0.5em));
-}
-.scrub main .section :is(.h2, .h3)::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--p, 1) * 100%);
-  top: .3em;
-  width: 1.15em; height: .32em;
-  border-radius: .12em .2em .2em .12em;
-  background: linear-gradient(90deg, #d9dbd2 0 18%, var(--chalk) 18% 100%);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, .35);
-  transform: translateX(-.12em) rotate(-38deg);
-  transform-origin: left center;
-  opacity: var(--tip, 0);
-  pointer-events: none;
-}
-:root[data-board="white"] .scrub main .section :is(.h2, .h3)::after,
-.scrub:root[data-board="white"] main .section :is(.h2, .h3)::after {
-  background: linear-gradient(90deg, var(--chalk) 0 22%, var(--blue) 22% 100%);
-  height: .36em; border-radius: .05em .25em .25em .05em;
-}
