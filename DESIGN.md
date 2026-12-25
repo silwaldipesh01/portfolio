@@ -215,6 +215,8 @@ Corners are square or barely softened: 4px for buttons, the toggle and image fra
 ### Named Rules
 **The Drawn Box Rule.** Emphasis is drawn as a stroke around content, never filled into a rounded tile. Every drawn box varies its corner coordinates so that no two look machine-made.
 
+**Hero layout.** On screens ≥1000px the boxed theorem (5fr) and the proof (6fr) sit side by side, with Q.E.D. right-aligned under the last step; below that they stack.
+
 ## Components
 
 **Primary Button** (`.btn`): the only filled element on the board. Yellow chalk fill, on-yellow text, Atkinson 700 at 1.05rem, padding 0.85rem 1.3rem, 4px corners, optional trailing 1.2rem stroke icon. Hover lifts it 2px with the soft shadow. Active returns it to rest. Focus shows the global dashed outline. The big variant (`.btn--big`) uses padding 1rem 1.5rem and clamp(1rem, 2.2vw, 1.25rem) text, and wraps anywhere for long email addresses.
