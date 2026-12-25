@@ -1,173 +1,45 @@
-# My Portfolio Website 🚀
+# Dipesh Silwal · Portfolio
 
-A modern, responsive portfolio website showcasing my projects, skills, and experiences. Built with vanilla HTML, CSS, and JavaScript.
+Personal site for Dipesh Silwal, a C# / .NET developer in Kathmandu. Live at **https://silwaldipesh01.com.np**.
 
-## Features ✨
+The page is a maths blackboard: a theorem ("Dipesh Silwal builds real software"), a proof made of four real projects, the skills as sets and a Q.E.D. that leads to contact. Plain HTML, CSS and JavaScript. No build step, no dependencies.
 
-- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-- **Dynamic Project Showcase**: Automatically fetches your public GitHub projects using the GitHub API
-- **Smooth Animations**: Beautiful scroll animations and hover effects throughout
-- **Skills Section**: Highlight your technical expertise
-- **Contact Form**: Get in touch with visitors (with client-side validation)
-- **Modern UI**: Gradient backgrounds, glassmorphism effects, and smooth transitions
-- **Dark Theme**: Eye-friendly dark mode design
+## Features
 
-## Sections 📄
+- One page: Theorem/Proof, Experience, Projects, Skills, About, Contact
+- Chalkboard (dark) and whiteboard (light) themes. It follows the system setting and remembers the visitor's choice
+- Self-hosted fonts: Kalam for the chalk, Atkinson Hyperlegible for the text
+- One load animation (the proof chalks itself on), switched off for `prefers-reduced-motion`
+- Accessible: semantic sections, skip link, visible focus, WCAG AA contrast in both themes
+- SEO and social preview: meta description, Open Graph image (`assets/og-image.png`), canonical URL
+- The old `resume.html`, `skills.html`, `projects.html` and `contact.html` URLs redirect to the matching section
 
-1. **Navigation Bar** - Fixed navbar with smooth scrolling links
-2. **Hero Section** - Eye-catching introduction with animated shapes
-3. **Projects Section** - Displays all your public GitHub repositories
-4. **Skills Section** - Showcase your technical skills with icons
-5. **Contact Section** - Contact form and social links
-6. **Footer** - Copyright information
+## Files
 
-## Technologies Used 🛠️
+```
+index.html          the page
+style.css           all styles; theme colours are the variables at the top
+script.js           theme toggle and copy-email button
+assets/fonts/       self-hosted woff2 files
+assets/projects/    project images (bus-sphere.svg is a placeholder sketch)
+assets/favicon.svg
+assets/og-image.png social share preview (1200×630)
+CNAME               custom domain for GitHub Pages
+```
 
-- **HTML5** - Semantic markup
-- **CSS3** - Advanced styling with animations and gradients
-- **Vanilla JavaScript** - No frameworks needed
-- **GitHub API** - Fetches your public repositories dynamically
+## Run locally
 
-## Getting Started 🎯
-
-### Prerequisites
-
-- A GitHub account (for fetching your repositories)
-- A text editor or IDE
-- A web browser
-
-### Installation
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/silwaldipesh01/portfolio.git
-cd portfolio
+python3 -m http.server 8000
+# open http://localhost:8000
 ```
 
-2. Open `index.html` in your web browser or use a local server:
+## Updating content
 
-Using Python:
-```bash
-# Python 3
-python -m http.server 8000
-```
+- **Projects:** edit the proof steps (`.steps`) and the Projects section in `index.html`.
+- **Real screenshot for Bus Sphere:** add e.g. `assets/projects/bus-sphere.png` and change the `<img src>` and `alt` in the `#bus-sphere` figure. Update the caption too.
+- **Colours:** edit the variables in `:root` (chalkboard) and `:root[data-board="white"]` (whiteboard) at the top of `style.css`.
 
-Using Node.js:
-```bash
-npx http-server
-```
+## Deployment
 
-3. Visit `http://localhost:8000` in your browser
-
-## Customization 🎨
-
-### Update Your Information
-
-Open `index.html` and modify:
-- Hero section text
-- Skills section
-- Social links in contact section
-
-### Modify Colors
-
-Edit `:root` variables in `styles.css`:
-```css
-:root {
-    --primary-color: #667eea;
-    --secondary-color: #764ba2;
-    --accent-color: #f093fb;
-    /* ... other colors */
-}
-```
-
-### Update GitHub Username
-
-In `script.js`, change the GitHub username in the API call:
-```javascript
-const response = await fetch('https://api.github.com/users/YOUR_USERNAME/repos?type=public&sort=updated');
-```
-
-## Features Breakdown 📋
-
-### Projects Section
-- Automatically fetches your GitHub repositories
-- Displays project name, language, stars, and forks
-- Links directly to GitHub repositories
-- Fallback to sample projects if API fails
-
-### Contact Form
-- Client-side validation
-- Email format verification
-- Success/error notifications
-- Mobile-friendly layout
-
-### Animations
-- Floating shapes in hero section
-- Fade-in effects on scroll
-- Hover animations on cards
-- Smooth scroll transitions
-- Parallax effects
-
-## Performance Optimization ⚡
-
-- Optimized images and graphics
-- Minimal dependencies (no frameworks)
-- Efficient CSS animations using GPU acceleration
-- Lazy loading of images when possible
-
-## Browser Support 🌐
-
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## Deployment 🚀
-
-### Deploy on GitHub Pages
-
-1. Push your code to GitHub
-2. Go to repository Settings
-3. Under "Pages" section, select `main` branch as source
-4. Your site will be live at `https://silwaldipesh01.github.io/portfolio`
-
-### Other Hosting Options
-- Netlify
-- Vercel
-- Firebase Hosting
-- Heroku
-
-## Troubleshooting 🔧
-
-**Projects not loading?**
-- Check if GitHub API rate limit is exceeded (60 requests/hour)
-- Ensure your GitHub username is correct in script.js
-- Check browser console for errors
-
-**Styling not applying?**
-- Clear browser cache
-- Ensure all CSS file is in the same directory
-- Check for CSS syntax errors
-
-## License 📝
-
-This project is open source and available under the MIT License.
-
-## Contact 📧
-
-- GitHub: [@silwaldipesh01](https://github.com/silwaldipesh01)
-- Feel free to reach out through the contact form on the website!
-
-## Future Enhancements 🎯
-
-- [ ] Add blog section
-- [ ] Implement dark/light theme toggle
-- [ ] Add more animation effects
-- [ ] SEO optimization
-- [ ] Performance monitoring
-- [ ] Email backend integration
-- [ ] Multi-language support
-
----
-
-Made with ❤️ by Silwal Dipesh
+Pushing to `main` deploys through `.github/workflows/static.yml` (GitHub Pages, uploads the repository root).

@@ -1,100 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Home - Dipesh Silwal</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dipesh Silwal · C# / .NET developer</title>
+  <meta name="description" content="Dipesh Silwal is a software engineer at Reffero Inc. and a C# / .NET developer in Kathmandu. Projects: Bus Sphere, ToDo Web App, FlappityFlappity and a C bus reservation system.">
+  <meta name="theme-color" content="#1E2A24">
+  <link rel="canonical" href="https://silwaldipesh01.com.np/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dipesh Silwal · C# / .NET developer">
+  <meta property="og:description" content="Theorem: Dipesh Silwal builds real software. Software Engineer at Reffero Inc., with four projects as proof.">
+  <meta property="og:url" content="https://silwaldipesh01.com.np/">
+  <meta property="og:image" content="https://silwaldipesh01.com.np/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/kalam-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('board'); } catch (e) {}
+      var light = saved ? saved === 'white' : window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.dataset.board = light ? 'white' : 'chalk';
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg class="defs-svg" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feComponentTransfer in="grain" result="holes"><feFuncA type="discrete" tableValues="1 1 1 1 1 0.55 1 1"/></feComponentTransfer>
+      <feComposite in="rough" in2="holes" operator="in"/>
+    </filter>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header>
-    <div class="container nav">
-      <div class="logo">Dipesh Silwal</div>
-      <nav>
-        <a href="index.html" class="active">Home</a>
-        <a href="resume.html">About</a>
-        <a href="skills.html">Skills</a>
-        <a href="projects.html">Projects</a>
-        <a href="contact.html">Contact</a>
+  <header class="bar">
+    <div class="wrap bar__in">
+      <a class="bar__name" href="#top">Dipesh Silwal</a>
+      <nav class="bar__nav" aria-label="Sections">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
+      <button class="board-toggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M7 21h10M12 17v4"/></svg>
+        <span class="board-toggle__label">Whiteboard</span>
+      </button>
     </div>
   </header>
 
-  <section class="section home">
-    <div class="container">
-      <h1>Hello, I’m Dipesh Silwal</h1>
-      <p>Tech Enthusiast | Problem Solver | Lifelong Learner</p>
+  <main id="main">
+    <!-- Theorem + proof -->
+    <section class="hero wrap" id="top" aria-labelledby="theorem">
+      <div class="theorem">
+        <svg class="box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1.2 2.4 L98.6 1.1 L99 97.8 L0.8 98.9 Z"/></svg>
+        <h1 id="theorem" class="chalk" style="--i:0"><span class="tag tag--blue">Theorem.</span> Dipesh Silwal builds real software.</h1>
+        <p class="theorem__sub chalk" style="--i:2">Software Engineer at Reffero Inc. · <span class="nw">C# / .NET</span> · Kathmandu</p>
+      </div>
 
-      <h2>More About Me</h2>
-      <ul style="text-align: left; max-width: 700px; margin: 20px auto;">
-        <li>🎓 BCA student at Kantipur City College, Kathmandu</li>
-        <li>💡 Passionate about building software that solves real-world problems</li>
-        <li>💻 Comfortable with C++, C#, Python, HTML/CSS/JS, and MySQL</li>
-        <li>📚 Interested in software engineering, databases, and system design</li>
-        <li>🧠 Always curious about new tools and tech in web development</li>
-        <li>🔗 Open to internships, freelance work, and collaborative projects</li>
+      <div class="proof">
+        <p class="tag tag--yellow chalk" style="--i:3">Proof.
+          <svg class="underline" viewBox="0 0 120 10" aria-hidden="true"><path d="M2 6 C30 2, 70 9, 118 4"/></svg>
+        </p>
+        <ol class="steps">
+          <li class="chalk" style="--i:4"><span class="n">1.</span><p><a href="https://github.com/silwaldipesh01/Bus-Reservation-System">Bus Reservation System</a> a working console app in C</p></li>
+          <li class="chalk" style="--i:5"><span class="n">2.</span><p><a href="#bus-sphere">Bus Sphere</a> seat booking, roles and emailed PDF tickets in C# + MySQL</p></li>
+          <li class="chalk" style="--i:6"><span class="n">3.</span><p><a href="https://github.com/silwaldipesh01/FlappityFlappity">FlappityFlappity</a> a game built with C++ and object-oriented design</p></li>
+          <li class="chalk" style="--i:7"><span class="n">4.</span><p><a href="https://github.com/silwaldipesh01/ToDo-web-app">ToDo Web App</a> a full-stack C# web app, packaged with Docker</p></li>
+          <li class="chalk" style="--i:8"><span class="n">5.</span><p><a href="#experience">Reffero Inc.</a> software engineer since Sep 2026</p></li>
+        </ol>
+        <a class="qed chalk" style="--i:9" href="#contact">
+          <span class="qed__mark">Q.E.D.<span class="tomb" aria-hidden="true"></span></span>
+          <span class="qed__cta">Get in touch
+            <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 9 C14 6, 24 10, 36 8 M29 3 L37 8 L30 13"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section wrap" id="experience" aria-labelledby="experience-h">
+      <h2 class="h2" id="experience-h"><span class="tag tag--blue">Corollary.</span> Where I work</h2>
+      <ol class="jobs">
+        <li class="job">
+          <p class="job__when"><time datetime="2026-09">Sep 2026</time> – Present</p>
+          <div>
+            <h3 class="h3 h3--sm">Software Engineer</h3>
+            <p class="job__org">Reffero Inc. · Full-time <span class="now">Current</span></p>
+          </div>
+        </li>
+        <li class="job">
+          <p class="job__when"><time datetime="2026-06">Jun 2026</time> – <time datetime="2026-09">Sep 2026</time></p>
+          <div>
+            <h3 class="h3 h3--sm">Software Engineer Intern</h3>
+            <p class="job__org">Reffero Inc. · Internship · On-site</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Projects -->
+    <section class="section wrap" id="projects" aria-labelledby="projects-h">
+      <h2 class="h2" id="projects-h"><span class="tag tag--blue">Lemma.</span> The steps, worked out</h2>
+
+      <article class="feature" id="bus-sphere" aria-labelledby="bus-sphere-h">
+        <div class="feature__text">
+          <h3 class="h3" id="bus-sphere-h"><span class="n">2.</span> Bus Sphere</h3>
+          <p class="lede">A bus ticket booking and management system for operators, built with C# and Windows Forms on a MySQL database.</p>
+          <ul class="ticks">
+            <li>Interactive seat selection and booking</li>
+            <li>Buses and routes with departure and arrival times and pricing</li>
+            <li>Passenger records and booking history</li>
+            <li>Login with role-based access</li>
+            <li>PDF tickets, emailed automatically through a reusable async <code>EmailService</code></li>
+          </ul>
+          <p class="stack"><span>C#</span><span>.NET</span><span>WinForms</span><span>MySQL</span></p>
+          <a class="btn" href="https://github.com/silwaldipesh01/Bus-Sphere">See the code on GitHub
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <figure class="feature__shot">
+          <img src="assets/projects/bus-sphere.svg" width="640" height="440" alt="Chalk sketch of the Bus Sphere seat-booking screen: a bus seat map with three seats taken and a ticket summary panel.">
+          <figcaption>Chalk sketch of the seat-booking screen. Screenshot coming soon.</figcaption>
+        </figure>
+      </article>
+
+      <ul class="others">
+        <li>
+          <h3 class="h3 h3--sm"><span class="n">1.</span> Bus Reservation System</h3>
+          <p>Where it started: a console program in C for booking seats and managing bus schedules. The same problem, later rebuilt properly as Bus Sphere.</p>
+          <p class="stack"><span>C</span></p>
+          <a class="link" href="https://github.com/silwaldipesh01/Bus-Reservation-System">Code on GitHub</a>
+        </li>
+        <li>
+          <h3 class="h3 h3--sm"><span class="n">3.</span> FlappityFlappity</h3>
+          <p>A Flappy Bird–style game in C++, written to practise object-oriented fundamentals: classes for the bird, pipes and game loop.</p>
+          <p class="stack"><span>C++</span><span>OOP</span></p>
+          <a class="link" href="https://github.com/silwaldipesh01/FlappityFlappity">Code on GitHub</a>
+        </li>
+        <li>
+          <h3 class="h3 h3--sm"><span class="n">4.</span> ToDo Web App</h3>
+          <p>A to-do web app with a C# back end and a JavaScript front end, containerised with a Dockerfile so it runs the same anywhere.</p>
+          <p class="stack"><span>C#</span><span>JavaScript</span><span>HTML/CSS</span><span>Docker</span></p>
+          <a class="link" href="https://github.com/silwaldipesh01/ToDo-web-app">Code on GitHub</a>
+        </li>
       </ul>
+    </section>
 
-      <div class="cta-buttons">
-        <a href="resume.html" class="btn">View Resume</a>
-        <a href="projects.html" class="btn">See My Projects</a>
+    <!-- Skills -->
+    <section class="section wrap" id="skills" aria-labelledby="skills-h">
+      <h2 class="h2" id="skills-h"><span class="tag tag--blue">Given.</span> What I work with</h2>
+      <dl class="sets">
+        <div><dt>Languages</dt><dd><span class="brace">{</span> C#, C++, C, <span class="nw">JavaScript <span class="brace">}</span></span></dd></div>
+        <div><dt>Frameworks</dt><dd><span class="brace">{</span> .NET, ASP.NET MVC, EF Core, <span class="nw">Windows Forms <span class="brace">}</span></span></dd></div>
+        <div><dt>Web</dt><dd><span class="brace">{</span> HTML, CSS, <span class="nw">JavaScript <span class="brace">}</span></span></dd></div>
+        <div><dt>Data</dt><dd><span class="brace">{</span> MySQL, <span class="nw">PostgreSQL <span class="brace">}</span></span></dd></div>
+        <div><dt>Tools</dt><dd><span class="brace">{</span> Git, GitHub, <span class="nw">Docker <span class="brace">}</span></span></dd></div>
+        <div><dt>Systems</dt><dd><span class="brace">{</span> Windows, <span class="nw">Linux <span class="brace">}</span></span></dd></div>
+      </dl>
+    </section>
+
+    <!-- About -->
+    <section class="section wrap about" id="about" aria-labelledby="about-h">
+      <h2 class="h2" id="about-h"><span class="tag tag--blue">Definitions.</span> About me</h2>
+      <div class="defs">
+        <p class="about__lede">I'm a developer from Kathmandu, trained through the Bachelor of Computer Application programme, who likes turning everyday problems into software that works, like booking a bus seat. I'm most at home in C# and .NET, and I'm interested in software engineering, databases and system design.</p>
+        <dl class="facts">
+          <div><dt>Degree</dt><dd>Bachelor of Computer Application, Purbanchal University</dd></div>
+          <div><dt>College</dt><dd>Kantipur City College, Putalisadak, Kathmandu</dd></div>
+          <div><dt>Courses</dt><dd>Software Engineering, Data Structures, Algorithms, Database Management</dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="container">
-      <h2>Featured Projects</h2>
-      <div class="project-preview">
-        <div class="project-card">
-          <h3>BALANCE-IT</h3>
-          <p>A math-based app to simulate lever balancing using equations.</p>
-          <a href="projects.html">View Project</a>
+    <!-- Contact -->
+    <section class="section wrap contact" id="contact" aria-labelledby="contact-h">
+      <div class="contact__box">
+        <svg class="box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.9 1.6 L99.1 2.6 L98.4 98.6 L1.6 97.4 Z"/></svg>
+        <h2 class="h2 h2--big" id="contact-h"><span class="tag tag--yellow">Hence,</span> let's build something.</h2>
+        <p class="contact__lede">Want to talk about a project, an idea or an opportunity? Email is the fastest way to reach me.</p>
+        <div class="contact__actions">
+          <a class="btn btn--big" href="mailto:silwaldipesh01@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>
+            silwaldipesh01@gmail.com
+          </a>
+          <button class="copy" type="button" data-copy="silwaldipesh01@gmail.com">Copy email</button>
+          <span class="copy__status" role="status" aria-live="polite"></span>
         </div>
-        <div class="project-card">
-          <h3>Bus Sphere</h3>
-          <p>Bus ticketing and route optimization app using C# and MySQL.</p>
-          <a href="projects.html">View Project</a>
-        </div>
+        <ul class="socials">
+          <li><a href="https://github.com/silwaldipesh01">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.4-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/dipesh-silwal-3b0014316">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+            LinkedIn</a></li>
+        </ul>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section class="section">
-    <div class="container">
-      <h2>Tech Stack</h2>
-      <div class="skills-grid">
-        <span>C</span>
-        <span>C++</span>
-        <span>C#</span>
-        <span>Python</span>
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-        <span>MySQL</span>
-        <span>Git</span>
-      </div>
-    </div>
-  </section>
-
-  <blockquote>
-    “The only way to do great work is to love what you do.” – Steve Jobs
-  </blockquote>
-
-  <section class="section contact-brief">
-    <div class="container">
-      <h2>Get In Touch</h2>
-      <p>I'm always open to discuss ideas, projects, or opportunities.</p>
-      <p>Email: <a href="mailto:Silwaldipesh01@gmail.com">Silwaldipesh01@gmail.com</a></p>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <p>&copy; 2025 Dipesh Silwal. All rights reserved.</p>
-    </div>
+  <footer class="foot wrap">
+    <p>© 2026 Dipesh Silwal · Kathmandu, Nepal</p>
+    <a href="#top">Back to the theorem <svg viewBox="0 0 16 24" aria-hidden="true"><path d="M8 21 C7 15, 9 9, 8 3 M3 8 L8 2 L13 8"/></svg></a>
   </footer>
 
+  <script src="script.js" defer></script>
 </body>
 </html>
