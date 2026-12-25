@@ -213,6 +213,8 @@ The board is flat. Depth comes from texture, not from layering: the chalk dust n
 Corners are square or barely softened: 4px for buttons, the toggle and image frames, 3px for stack chips, and 2px for the focus outline. Containers that need emphasis (the theorem, the contact conclusion) are drawn with an absolutely positioned SVG quadrilateral. Its corners are slightly off-true, it uses a 3px non-scaling chalk stroke at 0.9 opacity, and it has round joins. The underline under "Proof." is a 2.5px yellow cubic curve. Arrows (Q.E.D. call to action, footer) are hand-drawn open paths with round caps. Dividers are dashed (1px) or solid chalk-faint (2px).
 
 ### Named Rules
+**Code in the sets.** Skill items in the Given section are set as code: Courier New 700 at 1.15rem in `--code-str` (peach #F5A97F on the chalkboard, burnt orange #A3480B on the whiteboard), with commas in chalk-dim. Set labels and the `{ }` braces stay in Kalam; only the braces carry chalk grain.
+
 **The Drawn Box Rule.** Emphasis is drawn as a stroke around content, never filled into a rounded tile. Every drawn box varies its corner coordinates so that no two look machine-made.
 
 ## Components

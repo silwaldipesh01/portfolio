@@ -15,6 +15,7 @@
   --yellow: #F2D75C;
   --on-yellow: #1E2A24;
   --dust-opacity: .12;
+  --code-str: #F5A97F;
 
   --hand: "Kalam", "Comic Sans MS", cursive;
   --text: "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -33,6 +34,7 @@
   --yellow: #137A4B;
   --on-yellow: #FFFFFF;
   --dust-opacity: 0;
+  --code-str: #A3480B;
   color-scheme: light;
 }
 
@@ -108,7 +110,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* Chalk grain on lettering and strokes (chalkboard only) */
 .defs-svg { position: absolute; width: 0; height: 0; overflow: hidden; }
-:root:not([data-board="white"]) :is(.theorem h1, .h2, .h3, .qed__mark, .bar__name, .box, .underline, .sets dd) { filter: url(#chalk); }
+:root:not([data-board="white"]) :is(.theorem h1, .h2, .h3, .qed__mark, .bar__name, .box, .underline, .sets .brace) { filter: url(#chalk); }
 
 /* Hand-drawn boxes */
 .box { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -229,8 +231,10 @@ img { max-width: 100%; height: auto; display: block; }
 .sets div { display: grid; grid-template-columns: 8.5rem 1fr; align-items: baseline; gap: var(--s3); padding-bottom: var(--s3); border-bottom: 1px dashed var(--chalk-faint); }
 .sets dt { font-family: var(--hand); font-weight: 700; font-size: 1.35rem; color: var(--blue); }
 .sets dt::after { content: " ="; color: var(--chalk-dim); }
-.sets dd { font-family: var(--hand); font-size: 1.45rem; line-height: 1.35; }
-.brace { color: var(--yellow); font-size: 1.15em; }
+.sets dd { line-height: 1.6; }
+.sets .tok { font-family: "Courier New", Courier, ui-monospace, monospace; font-weight: 700; font-size: 1.15rem; color: var(--code-str); }
+.sets .sep { font-family: "Courier New", Courier, ui-monospace, monospace; font-weight: 700; font-size: 1.15rem; color: var(--chalk-dim); }
+.brace { font-family: var(--hand); color: var(--yellow); font-size: 1.65rem; line-height: 1; }
 .nw { white-space: nowrap; }
 
 /* About */
