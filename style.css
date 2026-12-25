@@ -157,15 +157,6 @@ img { max-width: 100%; height: auto; display: block; }
 .qed:hover .qed__cta svg, .qed:focus-visible .qed__cta svg { transform: translateX(6px); }
 .qed:hover .qed__cta { text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: .25em; }
 
-/* Theorem and proof side by side on wide screens */
-@media (min-width: 1000px) {
-  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
-  .theorem h1 { font-size: clamp(2.6rem, 4.3vw, 4.4rem); }
-  .proof { margin-top: 0; grid-template-columns: 1fr; padding-top: clamp(1.25rem, 3vw, 2.25rem); }
-  .proof > .tag { line-height: 1; }
-  .qed { justify-self: end; margin-top: var(--s4); }
-}
-
 /* The one authored motion: the board writes itself on */
 @media (prefers-reduced-motion: no-preference) {
   .chalk { animation: chalk-on .9s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 110ms + 80ms); }
